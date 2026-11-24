@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
@@ -23,6 +23,15 @@ const navigation = [
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
+
+function jumpToSection(event: MouseEvent<HTMLAnchorElement>) {
+  const id = event.currentTarget.hash.slice(1);
+  if (!id) return;
+  event.preventDefault();
+  window.requestAnimationFrame(() => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
 
 function CopyEmail({ compact = false }: { compact?: boolean }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
@@ -60,8 +69,8 @@ function Index() {
   return <>
     <header className="site-header">
       <div className="page-width nav-inner">
-        <a href="#top" className="brand" aria-label="Artem Shyianov, back to top"><span className="brand-mark">as.</span>Artem Shyianov<span className="text-muted-foreground font-normal hidden lg:inline">/ iOS Engineer</span></a>
-        <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>
+        <a href="#top" onClick={jumpToSection} className="brand" aria-label="Artem Shyianov, back to top"><span className="brand-mark">as.</span>Artem Shyianov<span className="text-muted-foreground font-normal hidden lg:inline">/ iOS Engineer</span></a>
+        <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={jumpToSection}>{item.label}</a>)}</nav>
         <div className="header-socials">
           <Button asChild size="icon" variant="ghost"><a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin /></a></Button>
           <Button asChild size="icon" variant="ghost"><a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><Github /></a></Button>
@@ -70,7 +79,7 @@ function Index() {
         </div>
         <Button className="mobile-menu-button" variant="ghost" size="icon" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</Button>
       </div>
-      {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}</nav>}
+      {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={event => { setMenuOpen(false); jumpToSection(event); }}>{item.label}</a>)}</nav>}
     </header>
 
     <main id="top">
@@ -83,7 +92,7 @@ function Index() {
           <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
           <div className="hero-actions">
             <Button asChild><a href={`mailto:${profile.email}`}><Mail />Let’s talk<ArrowUpRight /></a></Button>
-            <Button asChild variant="outline"><a href="#impact">Explore technical fit<ArrowDown /></a></Button>
+            <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>Explore technical fit<ArrowDown /></a></Button>
             <CopyEmail compact />
           </div>
           <div className="hero-meta mono"><span><MapPin />Warsaw, Poland</span><span><Globe2 />Remote only</span><span><Code2 />Swift · SwiftUI · UIKit</span></div>
@@ -142,6 +151,6 @@ function Index() {
         <div className="page-width contact-layout"><div><div className="availability mono"><span className="status-dot" />REMOTE SENIOR iOS ROLES</div><h2>Let’s build something<br /><span>that holds up.</span></h2><p>Looking for an engineer who owns the outcome?<br />I’d love to hear about your team and the challenges ahead.</p></div><div><div className="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a><CopyEmail compact /></div><div className="social-links"><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin />LinkedIn<ArrowUpRight /></a><a href={profile.github} target="_blank" rel="noreferrer"><Github />GitHub<ArrowUpRight /></a><a href={`mailto:${profile.email}`}>Send email<ArrowUpRight /></a></div></div></div>
       </section>
     </main>
-    <footer className="page-width footer mono"><span>© {new Date().getFullYear()} Artem Shyianov</span><span><MapPin />Warsaw, Poland · Working remotely</span><a href="#top" className="flex items-center gap-2">Back to top<ArrowUpRight /></a></footer>
+    <footer className="page-width footer mono"><span>© {new Date().getFullYear()} Artem Shyianov</span><span><MapPin />Warsaw, Poland · Working remotely</span><a href="#top" onClick={jumpToSection} className="flex items-center gap-2">Back to top<ArrowUpRight /></a></footer>
   </>;
 }
