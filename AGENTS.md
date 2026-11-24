@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio architecture
+- Keep the portfolio as a single content route with in-page anchors because the brief explicitly requests quick-jump navigation.
+- Store public profile, experience, metrics, and skill filtering in the browser-safe portfolio module so presentation and concrete rule tests share one source of truth.
+- Define portfolio visual styling in the global design system and use the shared Button for interactive controls to keep colors and states consistent.
