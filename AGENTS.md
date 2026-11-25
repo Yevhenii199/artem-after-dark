@@ -33,3 +33,4 @@ use the editor.
 - Keep the portfolio as a single content route with in-page anchors because the brief explicitly requests quick-jump navigation.
 - Store public profile, experience, metrics, and skill filtering in the browser-safe portfolio module so presentation and concrete rule tests share one source of truth.
 - Define portfolio visual styling in the global design system and use the shared Button for interactive controls to keep colors and states consistent.
+- AI job matching runs in a server function and returns only portfolio-grounded JSON; keeps the gateway key server-side.

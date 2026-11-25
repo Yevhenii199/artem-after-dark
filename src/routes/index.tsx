@@ -3,6 +3,7 @@ import { useState, type MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
+import { JobMatcher } from '@/components/JobMatcher';
 import heroAsset from '@/assets/engineering-hero.asset.json';
 
 export const Route = createFileRoute('/')({
@@ -21,6 +22,7 @@ const navigation = [
   { label: 'Impact & Fit', href: '#impact' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Job Match', href: '#match' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -140,9 +142,16 @@ function Index() {
         </div>
       </section>
 
+      <section id="match" className="section">
+        <div className="page-width">
+          <SectionHeading number="04" label="RECRUITER TOOL" title="Paste a role. See the fit.">Paste a job description and AI highlights the most relevant experience from this portfolio.</SectionHeading>
+          <JobMatcher />
+        </div>
+      </section>
+
       <section className="section" aria-label="Background and languages">
         <div className="page-width">
-          <SectionHeading number="04" label="BEYOND THE CODE" title="A solid foundation. A global perspective." />
+          <SectionHeading number="05" label="BEYOND THE CODE" title="A solid foundation. A global perspective." />
           <div className="background-grid"><div><p className="background-label mono">EDUCATION</p><h3>Master’s Degree in Automated Systems Software</h3><p>National University of Shipbuilding<br />named after Admiral Makarov</p><p className="mono mt-3">2002 — 2008</p></div><div><p className="background-label mono">LANGUAGES</p><div className="language-row"><span>English</span><span>B2 · Upper-Intermediate</span></div><div className="language-row"><span>Ukrainian</span><span>Native</span></div></div></div>
         </div>
       </section>
