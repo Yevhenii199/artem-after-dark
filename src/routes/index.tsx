@@ -87,7 +87,6 @@ function Index() {
       <section className="hero" aria-label="Introduction">
         <img className="hero-art" src="/images/engineering-hero.png" alt="Sculptural Swift bird in a translucent glass app icon" fetchPriority="high" />
         <div className="page-width hero-inner">
-          <div className="availability mono"><span className="status-dot" />OPEN TO REMOTE OPPORTUNITIES</div>
           <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">— Senior iOS Engineer</span></p>
           <h1>Building resilient,<br /><span>high-growth</span> iOS &<br />macOS applications.</h1>
           <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
