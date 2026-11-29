@@ -4,7 +4,6 @@ import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Github, Globe2, Layers3, L
 import { Button } from '@/components/ui/button';
 import { experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
 import { JobMatcher } from '@/components/JobMatcher';
-import heroAsset from '@/assets/engineering-hero.asset.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -86,7 +85,7 @@ function Index() {
 
     <main id="top">
       <section className="hero" aria-label="Introduction">
-        <img className="hero-art" src={heroAsset.url} alt="Sculptural Swift bird in a translucent glass app icon" fetchPriority="high" />
+        <img className="hero-art" src="/images/engineering-hero.png" alt="Sculptural Swift bird in a translucent glass app icon" fetchPriority="high" />
         <div className="page-width hero-inner">
           <div className="availability mono"><span className="status-dot" />OPEN TO REMOTE OPPORTUNITIES</div>
           <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">— Senior iOS Engineer</span></p>
