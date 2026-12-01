@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Artem Shyianov',
   email: 'artem.shyianov@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/artem-s-28574831/',
+  linkedin: 'https://www.linkedin.com/in/artiom-sh/',
   github: 'https://github.com/artemshyianov',
   location: 'Warsaw, Poland',
   workPreference: 'Remote only',

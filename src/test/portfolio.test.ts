@@ -23,6 +23,9 @@ describe('Portfolio facts', () => {
   it('uses the provided contact address', () => {
     expect(profile.email).toBe('artem.shyianov@gmail.com');
   });
+  it('links to the provided LinkedIn profile', () => {
+    expect(profile.linkedin).toBe('https://www.linkedin.com/in/artiom-sh/');
+  });
 });
 
 describe('Skill filtering', () => {
