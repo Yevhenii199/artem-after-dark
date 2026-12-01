@@ -34,3 +34,4 @@ use the editor.
 - Store public profile, experience, metrics, and skill filtering in the browser-safe portfolio module so presentation and concrete rule tests share one source of truth.
 - Define portfolio visual styling in the global design system and use the shared Button for interactive controls to keep colors and states consistent.
 - AI job matching runs in a server function and returns only portfolio-grounded JSON; keeps the gateway key server-side.
+- Serve every image and font the site shows from local `public/` paths (`/images/...`, `/fonts/...`) instead of CDN or temporary asset URLs, because temporary URLs break in the published build.

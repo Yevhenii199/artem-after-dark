@@ -88,15 +88,20 @@ function Index() {
       <section className="hero" aria-label="Introduction">
         <img className="hero-art" src="/images/engineering-hero.png" alt="Sculptural Swift bird in a translucent glass app icon" fetchPriority="high" />
         <div className="page-width hero-inner">
-          <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">— Senior iOS Engineer</span></p>
-          <h1>Building resilient,<br /><span>high-growth</span> iOS &<br />macOS applications.</h1>
-          <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
-          <div className="hero-actions">
-            <Button asChild><a href={`mailto:${profile.email}`}><Mail />Let’s talk<ArrowUpRight /></a></Button>
-            <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>Explore technical fit<ArrowDown /></a></Button>
-            <CopyEmail compact />
+          <div className="hero-copy">
+            <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">— Senior iOS Engineer</span></p>
+            <h1>Building resilient,<br /><span>high-growth</span> iOS &<br />macOS applications.</h1>
+            <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
+            <div className="hero-actions">
+              <Button asChild><a href={`mailto:${profile.email}`}><Mail />Let’s talk<ArrowUpRight /></a></Button>
+              <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>Explore technical fit<ArrowDown /></a></Button>
+              <CopyEmail compact />
+            </div>
+            <div className="hero-meta mono"><span><MapPin />Warsaw, Poland</span><span><Globe2 />Remote only</span><span><Code2 />Swift · SwiftUI · UIKit</span></div>
           </div>
-          <div className="hero-meta mono"><span><MapPin />Warsaw, Poland</span><span><Globe2 />Remote only</span><span><Code2 />Swift · SwiftUI · UIKit</span></div>
+          <figure className="hero-portrait">
+            <img src="/images/artem-portrait.jpg" alt="Artem Shyianov" width={960} height={720} fetchPriority="high" />
+          </figure>
         </div>
         <div className="hero-caption mono">BUILT FOR THE APPLE ECOSYSTEM</div>
       </section>
