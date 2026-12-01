@@ -1,5 +1,21 @@
+import { readFileSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { filterSkills, metrics, profile } from '@/lib/portfolio';
+import { cv, filterSkills, metrics, profile } from '@/lib/portfolio';
+
+describe('CV download', () => {
+  const file = fileURLToPath(new URL(`../../public${cv.path}`, import.meta.url));
+
+  it('serves the CV from a same-origin local path so the download attribute works', () => {
+    expect(cv.path).toBe('/downloads/artem-shyianov-cv.pdf');
+    expect(cv.filename).toBe('Artem-Shyianov-CV.pdf');
+  });
+
+  it('ships the PDF in public/ so it survives the published build', () => {
+    expect(statSync(file).size).toBeGreaterThan(10_000);
+    expect(readFileSync(file).subarray(0, 5).toString()).toBe('%PDF-');
+  });
+});
 
 describe('Portfolio facts', () => {
   it('positions Artem for strictly remote roles', () => {

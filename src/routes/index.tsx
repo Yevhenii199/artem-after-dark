@@ -1,9 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useState, type MouseEvent } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Code2, Copy, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Check, Code2, Copy, FileDown, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ExternalLink } from '@/components/ExternalLink';
-import { experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
+import { cv, experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
 import { JobMatcher } from '@/components/JobMatcher';
 
 export const Route = createFileRoute('/')({
@@ -94,6 +94,7 @@ function Index() {
             <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
             <div className="hero-actions">
               <Button asChild><a href={`mailto:${profile.email}`}><Mail />Let’s talk<ArrowUpRight /></a></Button>
+              <Button asChild variant="outline"><a href={cv.path} download={cv.filename}><FileDown />{cv.label}</a></Button>
               <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>Explore technical fit<ArrowDown /></a></Button>
               <CopyEmail compact />
             </div>
@@ -161,7 +162,7 @@ function Index() {
       </section>
 
       <section id="contact" className="contact-section">
-        <div className="page-width contact-layout"><div><div className="availability mono"><span className="status-dot" />REMOTE SENIOR iOS ROLES</div><h2>Let’s build something<br /><span>that holds up.</span></h2><p>Looking for an engineer who owns the outcome?<br />I’d love to hear about your team and the challenges ahead.</p></div><div><div className="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a><CopyEmail compact /></div><div className="social-links"><ExternalLink href={profile.linkedin}><Linkedin />LinkedIn<ArrowUpRight /></ExternalLink><ExternalLink href={profile.github}><Github />GitHub<ArrowUpRight /></ExternalLink><a href={`mailto:${profile.email}`}>Send email<ArrowUpRight /></a></div></div></div>
+        <div className="page-width contact-layout"><div><div className="availability mono"><span className="status-dot" />REMOTE SENIOR iOS ROLES</div><h2>Let’s build something<br /><span>that holds up.</span></h2><p>Looking for an engineer who owns the outcome?<br />I’d love to hear about your team and the challenges ahead.</p></div><div><div className="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a><CopyEmail compact /></div><div className="social-links"><a href={cv.path} download={cv.filename}><FileDown />{cv.label}</a><ExternalLink href={profile.linkedin}><Linkedin />LinkedIn<ArrowUpRight /></ExternalLink><ExternalLink href={profile.github}><Github />GitHub<ArrowUpRight /></ExternalLink><a href={`mailto:${profile.email}`}>Send email<ArrowUpRight /></a></div></div></div>
       </section>
     </main>
     <footer className="page-width footer mono"><span>© {new Date().getFullYear()} Artem Shyianov</span><span><MapPin />Warsaw, Poland · Working remotely</span><a href="#top" onClick={jumpToSection} className="flex items-center gap-2">Back to top<ArrowUpRight /></a></footer>

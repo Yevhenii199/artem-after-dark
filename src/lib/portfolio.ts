@@ -7,6 +7,12 @@ export const profile = {
   workPreference: 'Remote only',
 };
 
+export const cv = {
+  path: '/downloads/artem-shyianov-cv.pdf',
+  filename: 'Artem-Shyianov-CV.pdf',
+  label: 'Download CV',
+};
+
 export const metrics = [
   { value: '11+', unit: 'years', label: 'Production iOS & macOS engineering', detail: 'From architecture to App Store' },
   { value: '99.98', unit: '%', label: 'Crash-free users in production', detail: 'Reliability, without compromise' },
