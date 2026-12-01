@@ -13,8 +13,17 @@ export function ExternalLink({ href, onClick, ref, children, ...props }: Externa
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (typeof href !== 'string' || href.length === 0) return;
     event.preventDefault();
-    const opened = window.open(href, '_blank', 'noopener');
-    if (opened) return;
+    // window.open returns null only when the new tab is blocked; a features
+    // string would make it return null even on success, so it is left out here.
+    const opened = window.open(href, '_blank');
+    if (opened) {
+      try {
+        opened.opener = null;
+      } catch {
+        /* the new window is already detached */
+      }
+      return;
+    }
     try {
       (window.top ?? window).location.href = href;
     } catch {

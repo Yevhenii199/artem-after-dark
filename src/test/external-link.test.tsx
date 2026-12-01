@@ -19,11 +19,13 @@ describe('External profile links', () => {
   });
 
   it('opens the profile when the new tab is allowed', () => {
-    const open = vi.spyOn(window, 'open').mockReturnValue({} as Window);
+    const opened = { opener: {} } as unknown as Window;
+    const open = vi.spyOn(window, 'open').mockReturnValue(opened);
     render(<ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>);
     const event = fireEvent.click(screen.getByText('LinkedIn'));
     expect(event).toBe(false); // default navigation was prevented
-    expect(open).toHaveBeenCalledWith('https://www.linkedin.com/in/artiom-sh/', '_blank', 'noopener');
+    expect(open).toHaveBeenCalledWith('https://www.linkedin.com/in/artiom-sh/', '_blank');
+    expect(opened.opener).toBeNull();
   });
 
   it('navigates to the profile when the new tab is blocked', () => {
