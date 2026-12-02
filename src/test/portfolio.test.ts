@@ -1,10 +1,10 @@
 import { readFileSync, statSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cv, filterSkills, metrics, profile } from '@/lib/portfolio';
 
 describe('CV download', () => {
-  const file = fileURLToPath(new URL(`../../public${cv.path}`, import.meta.url));
+  const file = resolve(process.cwd(), 'public', cv.path.slice(1));
 
   it('serves the CV from a same-origin local path so the download attribute works', () => {
     expect(cv.path).toBe('/downloads/artem-shyianov-cv.pdf');
