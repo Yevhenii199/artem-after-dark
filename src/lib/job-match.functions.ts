@@ -19,11 +19,11 @@ const resultSchema = z.object({
 });
 
 export const matchJobDescription = createServerFn({ method: 'POST' })
-  .inputValidator((input: { jobDescription: string }) => {
+  .inputValidator((input: { jobDescription: string; lang?: string }) => {
     const text = String(input?.jobDescription ?? '').trim();
     if (text.length < 40) throw new Error('Please paste a longer job description (at least 40 characters).');
     if (text.length > 12000) throw new Error('Job description is too long (max 12,000 characters).');
-    return { jobDescription: text };
+    return { jobDescription: text, lang: input?.lang === 'uk' ? 'uk' : 'en' };
   })
   .handler(async ({ data }): Promise<{ result?: JobMatch; error?: string }> => {
     const apiKey = process.env['LOVABLE_API_KEY'];
@@ -39,7 +39,7 @@ export const matchJobDescription = createServerFn({ method: 'POST' })
       experience: experience.map(({ date, title, domain, points, tags }) => ({ date, title, domain, points, tags })),
       metrics, skills: skillGroups.flatMap(g => g.skills),
     });
-    const system = `You match a job description against Artem Shyianov's portfolio (Senior iOS Engineer, remote only). Use ONLY facts from the portfolio JSON; never invent experience or name clients. "role" must be "<title> (<date>)" from the portfolio. Score 0-100. Keep evidence short and quoted/paraphrased from the portfolio. List up to 6 highlights, matched skills present in both, and honest gaps (requirements not evidenced). Reply with JSON only matching: {"score":number,"summary":string,"highlights":[{"role":string,"reason":string,"evidence":string}],"matchedSkills":string[],"gaps":string[]}.\n\nPORTFOLIO JSON:\n${portfolio}`;
+    const system = `You match a job description against Artem Shyianov's portfolio (Senior iOS Engineer, remote only). Use ONLY facts from the portfolio JSON; never invent experience or name clients. "role" must be "<title> (<date>)" from the portfolio. Score 0-100. Keep evidence short and quoted/paraphrased from the portfolio. List up to 6 highlights, matched skills present in both, and honest gaps (requirements not evidenced). Write summary, reason, evidence and gaps in ${'${'}data.lang === 'uk' ? 'Ukrainian' : 'English'}. Reply with JSON only matching: {"score":number,"summary":string,"highlights":[{"role":string,"reason":string,"evidence":string}],"matchedSkills":string[],"gaps":string[]}.\n\nPORTFOLIO JSON:\n${portfolio}`;
     try {
       const result = streamText({
         model: provider.responses('openai/gpt-6.1-sol'),

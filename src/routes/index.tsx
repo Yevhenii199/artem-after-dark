@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useState, type MouseEvent } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, FileDown, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ExternalLink } from '@/components/ExternalLink';
-import { cv, experience, filterSkills, metrics, profile, skillGroups } from '@/lib/portfolio';
+import { cv, filterSkills, profile, skillGroups } from '@/lib/portfolio';
+import { getDictionary, languages, localizedExperience, localizedMetrics, localizeGroup, type Dictionary, type Lang } from '@/lib/i18n';
 import { JobMatcher } from '@/components/JobMatcher';
 
 export const Route = createFileRoute('/')({
@@ -18,14 +19,6 @@ export const Route = createFileRoute('/')({
   component: Index,
 });
 
-const navigation = [
-  { label: 'Impact & Fit', href: '#impact' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Job Match', href: '#match' },
-  { label: 'Contact', href: '#contact' },
-];
-
 function jumpToSection(event: MouseEvent<HTMLAnchorElement>) {
   const id = event.currentTarget.hash.slice(1);
   if (!id) return;
@@ -35,7 +28,7 @@ function jumpToSection(event: MouseEvent<HTMLAnchorElement>) {
   });
 }
 
-function CopyEmail({ compact = false }: { compact?: boolean }) {
+function CopyEmail({ t }: { t: Dictionary }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   async function copy() {
     try {
@@ -47,11 +40,10 @@ function CopyEmail({ compact = false }: { compact?: boolean }) {
     }
   }
   return <>
-    <Button variant="outline" size={compact ? 'icon' : 'default'} onClick={copy} title={status === 'copied' ? 'Email copied' : 'Copy email'} aria-label={compact ? 'Copy email' : undefined}>
+    <Button variant="outline" size="icon" onClick={copy} title={status === 'copied' ? t.emailCopied : t.copyEmail} aria-label={t.copyEmail}>
       {status === 'copied' ? <Check /> : <Copy />}
-      {!compact && (status === 'copied' ? 'Email copied' : 'Copy email')}
     </Button>
-    <span role="status" className="sr-only">{status === 'copied' ? 'Email address copied to clipboard' : status === 'failed' ? 'Copy unavailable. Please use the send email link.' : ''}</span>
+    <span role="status" className="sr-only">{status === 'copied' ? t.copiedStatus : status === 'failed' ? t.copyFailed : ''}</span>
   </>;
 }
 
@@ -62,53 +54,78 @@ function SectionHeading({ number, label, title, children }: { number: string; la
   </div>;
 }
 
+function LanguageSwitch({ lang, onChange, label }: { lang: Lang; onChange: (lang: Lang) => void; label: string }) {
+  return <div className="lang-switch" role="group" aria-label={label}>{languages.map(l => <Button key={l.id} size="sm" variant={lang === l.id ? 'secondary' : 'ghost'} aria-pressed={lang === l.id} title={l.name} onClick={() => onChange(l.id)}>{l.label}</Button>)}</div>;
+}
+
+const fitIcons = [Code2, Layers3, ShieldCheck];
+const tagIcons = [Globe2, ArrowUpRight, Sparkles];
+
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
-  const visibleSkills = filterSkills(category, query);
+  const [lang, setLang] = useState<Lang>('en');
+  useEffect(() => {
+    const saved = window.localStorage.getItem('lang');
+    if (saved === 'uk' || saved === 'en') setLang(saved);
+  }, []);
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  function changeLang(next: Lang) { setLang(next); window.localStorage.setItem('lang', next); }
+  const t = getDictionary(lang);
+  const visibleSkills = filterSkills(category, query).map(group => localizeGroup(group, lang));
+  const navigation = [
+    { label: t.nav.impact, href: '#impact' },
+    { label: t.nav.experience, href: '#experience' },
+    { label: t.nav.skills, href: '#skills' },
+    { label: t.nav.match, href: '#match' },
+    { label: t.nav.contact, href: '#contact' },
+  ];
 
   return <>
     <header className="site-header">
       <div className="page-width nav-inner">
-        <a href="#top" onClick={jumpToSection} className="brand" aria-label="Artem Shyianov, back to top"><span className="brand-mark">as.</span>Artem Shyianov<span className="text-muted-foreground font-normal hidden lg:inline">/ iOS Engineer</span></a>
+        <a href="#top" onClick={jumpToSection} className="brand" aria-label={t.backToTopAria}><span className="brand-mark">as.</span>Artem Shyianov<span className="text-muted-foreground font-normal hidden lg:inline">{t.role}</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={jumpToSection}>{item.label}</a>)}</nav>
         <div className="header-socials">
+          <LanguageSwitch lang={lang} onChange={changeLang} label={t.language} />
+          <span className="separator" />
           <Button asChild size="icon" variant="ghost"><ExternalLink href={profile.linkedin} aria-label="LinkedIn" title="LinkedIn"><Linkedin /></ExternalLink></Button>
           <Button asChild size="icon" variant="ghost"><ExternalLink href={profile.github} aria-label="GitHub" title="GitHub"><Github /></ExternalLink></Button>
           <span className="separator" />
-          <Button asChild size="icon" variant="ghost"><a href={`mailto:${profile.email}`} aria-label="Send email" title="Send email"><Mail /></a></Button>
+          <Button asChild size="icon" variant="ghost"><a href={`mailto:${profile.email}`} aria-label={t.sendEmail} title={t.sendEmail}><Mail /></a></Button>
         </div>
-        <Button className="mobile-menu-button" variant="ghost" size="icon" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</Button>
+        <div className="mobile-controls"><LanguageSwitch lang={lang} onChange={changeLang} label={t.language} />
+        <Button className="mobile-menu-button" variant="ghost" size="icon" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.closeNav : t.openNav} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</Button></div>
       </div>
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">{navigation.map(item => <a key={item.href} href={item.href} onClick={event => { setMenuOpen(false); jumpToSection(event); }}>{item.label}</a>)}</nav>}
     </header>
 
     <main id="top">
       <section className="hero" aria-label="Introduction">
-        <img className="hero-art" src="/images/engineering-hero.png" alt="Sculptural Swift bird in a translucent glass app icon" fetchPriority="high" />
+        <img className="hero-art" src="/images/engineering-hero.png" alt={t.heroAlt} fetchPriority="high" />
         <div className="page-width hero-inner">
           <div className="hero-copy">
-            <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">— Senior iOS Engineer</span></p>
-            <h1>Building resilient,<br /><span>high-growth</span> iOS &<br />macOS applications.</h1>
-            <p className="hero-summary">11+ years of production engineering across high-load consumer platforms, food delivery, fintech, health, and media. From the first architectural decision to the next App Store release — I own the journey.</p>
+            <p className="hero-name">Artem Shyianov <span className="text-muted-foreground">{t.heroRole}</span></p>
+            <h1>{t.heroTitle[0]}<br /><span>{t.heroTitle[1]}</span>{t.heroTitle[2]}<br />{t.heroTitle[3]}</h1>
+            <p className="hero-summary">{t.heroSummary}</p>
             <div className="hero-actions">
-              <Button asChild><a href={`mailto:${profile.email}`}><Mail />Let’s talk<ArrowUpRight /></a></Button>
-              <Button asChild variant="outline"><a href={cv.path} download={cv.filename}><FileDown />{cv.label}</a></Button>
-              <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>Explore technical fit<ArrowDown /></a></Button>
-              <CopyEmail compact />
+              <Button asChild><a href={`mailto:${profile.email}`}><Mail />{t.talk}<ArrowUpRight /></a></Button>
+              <Button asChild variant="outline"><a href={cv.path} download={cv.filename}><FileDown />{t.downloadCv}</a></Button>
+              <Button asChild variant="outline"><a href="#impact" onClick={jumpToSection}>{t.explore}<ArrowDown /></a></Button>
+              <CopyEmail t={t} />
             </div>
-            <div className="hero-meta mono"><span><MapPin />Warsaw, Poland</span><span><Globe2 />Remote only</span><span><Code2 />Swift · SwiftUI · UIKit</span></div>
+            <div className="hero-meta mono"><span><MapPin />{t.location}</span><span><Globe2 />{t.remote}</span><span><Code2 />Swift · SwiftUI · UIKit</span></div>
           </div>
           <figure className="hero-portrait">
             <img src="/images/artem-portrait.jpg" alt="Artem Shyianov" width={960} height={720} fetchPriority="high" />
           </figure>
         </div>
-        <div className="hero-caption mono">BUILT FOR THE APPLE ECOSYSTEM</div>
+        <div className="hero-caption mono">{t.caption}</div>
       </section>
 
       <div className="metric-band" aria-label="Engineering impact metrics">
-        <div className="page-width metrics-grid">{metrics.map(metric => <div className="metric" key={metric.value}>
+        <div className="page-width metrics-grid">{localizedMetrics(lang).map(metric => <div className="metric" key={metric.value}>
           <div className="metric-value">{metric.value}<span className="metric-unit">{metric.unit}</span></div>
           <p className="metric-label">{metric.label}</p><p className="metric-detail">{metric.detail}</p>
         </div>)}</div>
@@ -116,21 +133,17 @@ function Index() {
 
       <section id="impact" className="section">
         <div className="page-width">
-          <SectionHeading number="01" label="IMPACT & FIT" title="The right engineer. Real impact.">Deep Apple platform expertise, a product mindset, and ownership beyond the code.</SectionHeading>
-          <div className="fit-grid">
-            <article className="fit-card"><div className="fit-icon"><Code2 /></div><h3>Senior / Staff-track iOS Engineer</h3><p>11+ years of hands-on engineering. End-to-end feature ownership, thoughtful technical decisions, and mentorship that elevates the team.</p><div className="fit-tag mono"><Globe2 className="size-3" />REMOTE · FULL OWNERSHIP</div></article>
-            <article className="fit-card"><div className="fit-icon"><Layers3 /></div><h3>Architecture & modernization</h3><p>UIKit to SwiftUI. Objective-C to Swift. Modular Swift Packages, clean boundaries, and pragmatic migrations without disrupting production.</p><div className="fit-tag mono"><ArrowUpRight className="size-3" />EVOLVE, DON’T JUST REWRITE</div></article>
-            <article className="fit-card"><div className="fit-icon"><ShieldCheck /></div><h3>Growth, monetization & reliability</h3><p>StoreKit, RevenueCat, and Superwall. Experimentation infrastructure, observable systems, and reliable releases that move product metrics.</p><div className="fit-tag mono"><Sparkles className="size-3" />PRODUCT-MINDED ENGINEERING</div></article>
-          </div>
-          <p className="nda-note"><LockKeyhole />Specific client implementations are covered under NDA. Technical capabilities, architectures, and outcomes are summarized transparently.</p>
+          <SectionHeading number="01" label={t.impact.label} title={t.impact.title}>{t.impact.subtitle}</SectionHeading>
+          <div className="fit-grid">{t.impact.cards.map((card, i) => { const Icon = fitIcons[i] ?? Code2; const TagIcon = tagIcons[i] ?? Globe2; return <article className="fit-card" key={i}><div className="fit-icon"><Icon /></div><h3>{card.title}</h3><p>{card.text}</p><div className="fit-tag mono"><TagIcon className="size-3" />{card.tag}</div></article>; })}</div>
+          <p className="nda-note"><LockKeyhole />{t.impact.nda}</p>
         </div>
       </section>
 
       <section id="experience" className="section">
         <div className="page-width">
-          <SectionHeading number="02" label="ENGINEERING EXPERIENCE" title="A track record of moving things forward.">Production experience. Real ownership. Outcomes that stand on their own.</SectionHeading>
-          <div>{experience.map(job => <article className="timeline-entry" key={job.date}>
-            <div className="timeline-period"><p className="timeline-date mono"><span className="timeline-dot" />{job.date}</p>{job.current && <span className="current-tag mono">CURRENT ROLE</span>}</div>
+          <SectionHeading number="02" label={t.experience.label} title={t.experience.title}>{t.experience.subtitle}</SectionHeading>
+          <div>{localizedExperience(lang).map((job, i) => <article className="timeline-entry" key={i}>
+            <div className="timeline-period"><p className="timeline-date mono"><span className="timeline-dot" />{job.date}</p>{job.current && <span className="current-tag mono">{t.experience.current}</span>}</div>
             <div><div className="experience-title"><h3>{job.title}</h3></div><p className="experience-domain">{job.domain}</p><p className="experience-summary">{job.summary}</p><ul className="experience-points">{job.points.map(point => <li key={point}>{point}</li>)}</ul><div className="tag-list">{job.tags.map(tag => <span className="skill-tag mono" key={tag}>{tag}</span>)}</div></div>
           </article>)}</div>
         </div>
@@ -138,33 +151,33 @@ function Index() {
 
       <section id="skills" className="section">
         <div className="page-width">
-          <SectionHeading number="03" label="TECHNICAL TOOLKIT" title="Depth where it matters. Breadth where it helps.">Modern frameworks, proven patterns, and the tools to ship with confidence.</SectionHeading>
+          <SectionHeading number="03" label={t.skills.label} title={t.skills.title}>{t.skills.subtitle}</SectionHeading>
           <div className="skills-toolbar">
-            <div className="skills-filters" role="group" aria-label="Filter skills by category"><Button variant={category === 'all' ? 'secondary' : 'ghost'} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>All skills</Button>{skillGroups.map(group => <Button key={group.id} variant={category === group.id ? 'secondary' : 'ghost'} aria-pressed={category === group.id} onClick={() => setCategory(group.id)}>{group.short}</Button>)}</div>
-            <label className="skill-search"><Search /><input aria-label="Search skills" placeholder="Find a skill…" value={query} onChange={event => setQuery(event.target.value)} /></label>
+            <div className="skills-filters" role="group" aria-label={t.skills.filterAria}><Button variant={category === 'all' ? 'secondary' : 'ghost'} aria-pressed={category === 'all'} onClick={() => setCategory('all')}>{t.skills.all}</Button>{skillGroups.map(g => localizeGroup(g, lang)).map(group => <Button key={group.id} variant={category === group.id ? 'secondary' : 'ghost'} aria-pressed={category === group.id} onClick={() => setCategory(group.id)}>{group.short}</Button>)}</div>
+            <label className="skill-search"><Search /><input aria-label={t.skills.search} placeholder={t.skills.placeholder} value={query} onChange={event => setQuery(event.target.value)} /></label>
           </div>
-          <div aria-live="polite">{visibleSkills.map(group => <div className="skills-group" key={group.id}><h3>{group.title}</h3><div className="tag-list">{group.skills.map(skill => <span className="skill-tag" key={skill}>{skill}</span>)}</div></div>)}{visibleSkills.length === 0 && <p className="text-sm text-muted-foreground py-8">No skills match “{query}”. <Button variant="link" onClick={() => { setQuery(''); setCategory('all'); }}>Clear filters</Button></p>}</div>
+          <div aria-live="polite">{visibleSkills.map(group => <div className="skills-group" key={group.id}><h3>{group.title}</h3><div className="tag-list">{group.skills.map(skill => <span className="skill-tag" key={skill}>{skill}</span>)}</div></div>)}{visibleSkills.length === 0 && <p className="text-sm text-muted-foreground py-8">{t.skills.none(query)} <Button variant="link" onClick={() => { setQuery(''); setCategory('all'); }}>{t.skills.clear}</Button></p>}</div>
         </div>
       </section>
 
       <section id="match" className="section">
         <div className="page-width">
-          <SectionHeading number="04" label="RECRUITER TOOL" title="Paste a role. See the fit.">Paste a job description and AI highlights the most relevant experience from this portfolio.</SectionHeading>
-          <JobMatcher />
+          <SectionHeading number="04" label={t.match.label} title={t.match.title}>{t.match.subtitle}</SectionHeading>
+          <JobMatcher t={t.match} lang={lang} />
         </div>
       </section>
 
-      <section className="section" aria-label="Background and languages">
+      <section className="section" aria-label={t.background.aria}>
         <div className="page-width">
-          <SectionHeading number="05" label="BEYOND THE CODE" title="A solid foundation. A global perspective." />
-          <div className="background-grid"><div><p className="background-label mono">EDUCATION</p><h3>Master’s Degree in Automated Systems Software</h3><p>National University of Shipbuilding<br />named after Admiral Makarov</p><p className="mono mt-3">2002 — 2008</p></div><div><p className="background-label mono">LANGUAGES</p><div className="language-row"><span>English</span><span>B2 · Upper-Intermediate</span></div><div className="language-row"><span>Ukrainian</span><span>Native</span></div></div></div>
+          <SectionHeading number="05" label={t.background.label} title={t.background.title} />
+          <div className="background-grid"><div><p className="background-label mono">{t.background.education}</p><h3>{t.background.degree}</h3><p>{t.background.university[0]}<br />{t.background.university[1]}</p><p className="mono mt-3">2002 — 2008</p></div><div><p className="background-label mono">{t.background.languages}</p><div className="language-row"><span>{t.background.english}</span><span>{t.background.englishLevel}</span></div><div className="language-row"><span>{t.background.ukrainian}</span><span>{t.background.native}</span></div></div></div>
         </div>
       </section>
 
       <section id="contact" className="contact-section">
-        <div className="page-width contact-layout"><div><div className="availability mono"><span className="status-dot" />REMOTE SENIOR iOS ROLES</div><h2>Let’s build something<br /><span>that holds up.</span></h2><p>Looking for an engineer who owns the outcome?<br />I’d love to hear about your team and the challenges ahead.</p></div><div><div className="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a><CopyEmail compact /></div><div className="social-links"><a href={cv.path} download={cv.filename}><FileDown />{cv.label}</a><ExternalLink href={profile.linkedin}><Linkedin />LinkedIn<ArrowUpRight /></ExternalLink><ExternalLink href={profile.github}><Github />GitHub<ArrowUpRight /></ExternalLink><a href={`mailto:${profile.email}`}>Send email<ArrowUpRight /></a></div></div></div>
+        <div className="page-width contact-layout"><div><div className="availability mono"><span className="status-dot" />{t.contact.badge}</div><h2>{t.contact.title[0]}<br /><span>{t.contact.title[1]}</span></h2><p>{t.contact.text[0]}<br />{t.contact.text[1]}</p></div><div><div className="contact-email"><a href={`mailto:${profile.email}`}>{profile.email}</a><CopyEmail t={t} /></div><div className="social-links"><a href={cv.path} download={cv.filename}><FileDown />{t.downloadCv}</a><ExternalLink href={profile.linkedin}><Linkedin />LinkedIn<ArrowUpRight /></ExternalLink><ExternalLink href={profile.github}><Github />GitHub<ArrowUpRight /></ExternalLink><a href={`mailto:${profile.email}`}>{t.sendEmail}<ArrowUpRight /></a></div></div></div>
       </section>
     </main>
-    <footer className="page-width footer mono"><span>© {new Date().getFullYear()} Artem Shyianov</span><span><MapPin />Warsaw, Poland · Working remotely</span><a href="#top" onClick={jumpToSection} className="flex items-center gap-2">Back to top<ArrowUpRight /></a></footer>
+    <footer className="page-width footer mono"><span>© {new Date().getFullYear()} Artem Shyianov</span><span><MapPin />{t.footer.location}</span><a href="#top" onClick={jumpToSection} className="flex items-center gap-2">{t.footer.top}<ArrowUpRight /></a></footer>
   </>;
 }
