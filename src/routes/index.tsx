@@ -66,6 +66,7 @@ function Index() {
   const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [lang, setLang] = useState<Lang>('en');
+  const [allRoles, setAllRoles] = useState(false);
   useEffect(() => {
     const saved = window.localStorage.getItem('lang');
     if (saved === 'uk' || saved === 'en') setLang(saved);
@@ -142,10 +143,11 @@ function Index() {
       <section id="experience" className="section">
         <div className="page-width">
           <SectionHeading number="02" label={t.experience.label} title={t.experience.title}>{t.experience.subtitle}</SectionHeading>
-          <div>{localizedExperience(lang).map((job, i) => <article className="timeline-entry" key={i}>
+          <div>{localizedExperience(lang).slice(0, allRoles ? undefined : 3).map((job, i) => <article className="timeline-entry" key={i}>
             <div className="timeline-period"><p className="timeline-date mono"><span className="timeline-dot" />{job.date}</p>{job.current && <span className="current-tag mono">{t.experience.current}</span>}</div>
             <div><div className="experience-title"><h3>{job.title}</h3></div><p className="experience-domain">{job.domain}</p><p className="experience-summary">{job.summary}</p><ul className="experience-points">{job.points.map(point => <li key={point}>{point}</li>)}</ul><div className="tag-list">{job.tags.map(tag => <span className="skill-tag mono" key={tag}>{tag}</span>)}</div></div>
           </article>)}</div>
+          {localizedExperience(lang).length > 3 && <Button variant="outline" className="mt-6" aria-expanded={allRoles} onClick={() => setAllRoles(!allRoles)}>{allRoles ? t.experience.less : t.experience.more(localizedExperience(lang).length - 3)}<ArrowDown className={allRoles ? 'rotate-180' : ''} /></Button>}
         </div>
       </section>
 
