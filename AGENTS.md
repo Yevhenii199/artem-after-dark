@@ -36,3 +36,4 @@ use the editor.
 - AI job matching runs in a server function and returns only portfolio-grounded JSON; keeps the gateway key server-side.
 - Serve every image and font the site shows from local `public/` paths (`/images/...`, `/fonts/...`) instead of CDN or temporary asset URLs, because temporary URLs break in the published build.
 - Serve the fixed CV from `public/downloads/` with same-origin download links so browsers save the PDF without a cross-origin redirect.
+- Keep UI copy and Ukrainian/English translations in src/lib/i18n.ts keyed by Lang; the chosen language lives in client state + localStorage, because the page stays a single route.
