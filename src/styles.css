@@ -98,6 +98,11 @@
   --warm-accent: oklch(0.8 0.1 75);
   --cool-accent: oklch(0.76 0.09 235);
   --shadow-header: 0 4px 24px oklch(0.05 0 0 / 0.12);
+  --blog-link: #2CE62C;
+  --code-keyword: oklch(0.8 0.13 325);
+  --code-string: oklch(0.85 0.12 145);
+  --code-number: oklch(0.83 0.12 75);
+  --code-function: oklch(0.83 0.09 230);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -331,3 +336,77 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
   .footer { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Engineering notes: unframed lists and a narrow, readable article column. */
+.blog-width { width: min(800px, calc(100% - 64px)); margin-inline: auto; }
+.blog-page { min-height: calc(100svh - 180px); padding-block: 64px 80px; }
+.blog-page h1 { font-size: 38px; line-height: 1.3; font-weight: 500; overflow-wrap: anywhere; }
+.posts-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.latest-posts h2 { font-family: 'IBM Plex Mono', monospace; font-size: 27px; }
+.post-list-item { padding-block: 26px; border-bottom: 1px solid var(--border); }
+.post-list-item:last-child { border-bottom: 0; }
+.post-list-item h3 { font-size: 25px; line-height: 1.45; font-weight: 500; overflow-wrap: anywhere; }
+.post-list-item h3 a { color: var(--foreground); transition: color .2s; }
+.post-list-item h3 a:hover { color: var(--blog-link); }
+.post-list-item h3 a:focus-visible { outline: 2px solid var(--blog-link); outline-offset: 5px; }
+.post-date { color: var(--muted-foreground); font-size: 12px; line-height: 1.7; margin-top: 12px; }
+.post-back { margin: 0 0 32px -12px; color: var(--muted-foreground); }
+.article-header { border-bottom: 1px solid var(--border); padding-bottom: 28px; margin-bottom: 32px; }
+.article-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; color: var(--blog-link); font-size: 12px; }
+.article-tags li::before { content: '#'; }
+.article-prose { font-size: 16px; line-height: 1.85; color: var(--subtle-foreground); overflow-wrap: anywhere; }
+.article-prose > * + * { margin-top: 24px; }
+.article-prose h1, .article-prose h2, .article-prose h3, .article-prose h4 { color: var(--foreground); font-family: 'IBM Plex Mono', monospace; line-height: 1.4; font-weight: 500; margin-top: 40px; margin-bottom: 16px; }
+.article-prose h1 { font-size: 30px; }
+.article-prose h2 { font-size: 25px; }
+.article-prose h3 { font-size: 20px; }
+.article-prose h4 { font-size: 17px; }
+.article-prose a { color: var(--blog-link); text-decoration: underline; text-underline-offset: 4px; }
+.article-prose a:hover { text-decoration-thickness: 2px; }
+.article-prose strong { color: var(--foreground); font-weight: 650; }
+.article-prose ul, .article-prose ol { padding-left: 25px; }
+.article-prose ul { list-style: disc; }
+.article-prose ol { list-style: decimal; }
+.article-prose li { margin-block: 7px; }
+.article-prose li > ul, .article-prose li > ol { margin-top: 8px; }
+.article-prose .contains-task-list { list-style: none; padding-left: 0; }
+.article-prose input[type='checkbox'] { accent-color: var(--blog-link); margin-right: 9px; }
+.article-prose blockquote { border-left: 3px solid var(--blog-link); padding: 10px 0 10px 24px; color: var(--muted-foreground); font-style: italic; }
+.article-prose blockquote > * + * { margin-top: 12px; }
+.article-prose hr { border-top: 1px solid var(--border); margin-block: 32px; }
+.article-prose img { max-width: 100%; height: auto; border-radius: 6px; }
+.article-prose code { font-family: 'IBM Plex Mono', monospace; font-size: 13px; background: var(--secondary); border-radius: 4px; padding: 3px 6px; }
+.code-block { position: relative; min-width: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--card); }
+.code-block pre { overflow-x: auto; padding: 58px 22px 22px; line-height: 1.7; }
+.code-block pre code { background: transparent; padding: 0; border-radius: 0; display: block; white-space: pre; color: var(--foreground); }
+.code-copy { position: absolute; right: 10px; top: 10px; min-width: 86px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+.code-copy-error { display: block; padding: 0 22px 16px; color: var(--warm-accent); font-size: 12px; }
+.hljs-comment, .hljs-quote { color: var(--muted-foreground); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-meta { color: var(--code-keyword); }
+.hljs-string, .hljs-regexp, .hljs-addition { color: var(--code-string); }
+.hljs-number, .hljs-attr, .hljs-symbol, .hljs-bullet { color: var(--code-number); }
+.hljs-title, .hljs-built_in, .hljs-type { color: var(--code-function); }
+.article-table { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+.article-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.article-table th, .article-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); min-width: 130px; }
+.article-table th { color: var(--foreground); background: var(--secondary); font-weight: 600; }
+.article-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 1100px) and (min-width: 768px) { .desktop-nav { gap: 12px; } .nav-inner { gap: 16px; } }
+@media (max-width: 767px) {
+  .blog-width { width: calc(100% - 40px); }
+  .blog-page { padding-block: 36px 48px; }
+  .blog-page h1 { font-size: 29px; }
+  .blog-nav { gap: 8px; }
+  .blog-nav .brand { gap: 8px; font-size: 11px; }
+  .blog-nav .brand-mark { width: 28px; height: 28px; }
+  .blog-nav > div { gap: 0; }
+  .blog-nav > div > a { font-size: 10px; padding-inline: 6px; }
+  .posts-heading { flex-wrap: wrap; }
+  .latest-posts h2 { font-size: 23px; }
+  .post-list-item h3 { font-size: 21px; }
+  .post-list-item { padding-block: 22px; }
+  .article-prose { font-size: 15px; }
+  .article-prose h2 { font-size: 22px; }
+  .article-prose h3 { font-size: 18px; }
+  .code-block pre { padding-inline: 16px; }
+}

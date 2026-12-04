@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Code2, Copy, FileDown, Github, Globe2, Layers3, Linkedin, LockKeyhole, Mail, MapPin, Menu, Search, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,6 +6,9 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { cv, filterSkills, profile, skillGroups } from '@/lib/portfolio';
 import { getDictionary, languages, localizedExperience, localizedMetrics, localizeGroup, type Dictionary, type Lang } from '@/lib/i18n';
 import { JobMatcher } from '@/components/JobMatcher';
+import { PostList } from '@/components/PostList';
+import { RssLink } from '@/components/BlogLayout';
+import { posts } from '@/lib/posts';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -15,7 +18,7 @@ export const Route = createFileRoute('/')({
     { property: 'og:description', content: 'Modern Apple platforms. Proven engineering impact. Explore experience, technical skills, and fit for remote Senior iOS roles.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  ], links: [{ rel: 'alternate', type: 'application/rss+xml', title: 'Artem Shyianov — Engineering Notes', href: '/rss.xml' }] }),
   component: Index,
 });
 
@@ -81,6 +84,7 @@ function Index() {
     { label: t.nav.skills, href: '#skills' },
     { label: t.nav.match, href: '#match' },
     { label: t.nav.contact, href: '#contact' },
+    { label: t.blog.nav, href: '#posts' },
   ];
 
   return <>
@@ -174,6 +178,10 @@ function Index() {
           <SectionHeading number="05" label={t.background.label} title={t.background.title} />
           <div className="background-grid"><div><p className="background-label mono">{t.background.education}</p><h3>{t.background.degree}</h3><p>{t.background.university[0]}<br />{t.background.university[1]}</p><p className="mono mt-3">2002 — 2008</p></div><div><p className="background-label mono">{t.background.languages}</p><div className="language-row"><span>{t.background.english}</span><span>{t.background.englishLevel}</span></div><div className="language-row"><span>{t.background.ukrainian}</span><span>{t.background.native}</span></div></div></div>
         </div>
+      </section>
+
+      <section id="posts" className="section latest-posts">
+        <div className="page-width"><div className="posts-heading"><div className="flex items-center gap-3"><h2 className="mono">{t.blog.latest}</h2><RssLink label={t.blog.rss} /></div><Button asChild variant="ghost"><Link to="/blog">{t.blog.seeAll}<ArrowUpRight /></Link></Button></div><PostList posts={posts.slice(0, 2)} t={t.blog} lang={lang} /></div>
       </section>
 
       <section id="contact" className="contact-section">

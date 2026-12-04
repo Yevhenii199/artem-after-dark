@@ -29,6 +29,7 @@ const en = {
   background: { label: 'BEYOND THE CODE', title: 'A solid foundation. A global perspective.', aria: 'Background and languages', education: 'EDUCATION', degree: 'Master’s Degree in Automated Systems Software', university: ['National University of Shipbuilding', 'named after Admiral Makarov'], languages: 'LANGUAGES', english: 'English', englishLevel: 'B2 · Upper-Intermediate', ukrainian: 'Ukrainian', native: 'Native' },
   contact: { badge: 'REMOTE SENIOR iOS ROLES', title: ['Let’s build something', 'that holds up.'], text: ['Looking for an engineer who owns the outcome?', 'I’d love to hear about your team and the challenges ahead.'] },
   footer: { location: 'Warsaw, Poland · Working remotely', top: 'Back to top' },
+  blog: { latest: 'Latest Posts', all: 'All Posts', seeAll: 'See all posts', back: 'Back to posts', home: 'Portfolio', nav: 'Blog', published: 'Published on', rss: 'RSS feed', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed — try again', empty: 'No published posts yet.', missing: 'Post not found', missingText: 'This article is unavailable or has not been published.', error: 'Unable to load this page', retry: 'Try again' },
 };
 
 export type Dictionary = typeof en;
@@ -56,6 +57,7 @@ const uk: Dictionary = {
   background: { label: 'ПОЗА КОДОМ', title: 'Міцна основа. Глобальний погляд.', aria: 'Освіта та мови', education: 'ОСВІТА', degree: 'Магістр, програмне забезпечення автоматизованих систем', university: ['Національний університет кораблебудування', 'імені адмірала Макарова'], languages: 'МОВИ', english: 'Англійська', englishLevel: 'B2 · Upper-Intermediate', ukrainian: 'Українська', native: 'Рідна' },
   contact: { badge: 'ВІДДАЛЕНІ SENIOR iOS-РОЛІ', title: ['Створімо щось', 'надійне.'], text: ['Шукаєте інженера, який відповідає за результат?', 'Буду радий дізнатися про вашу команду та виклики попереду.'] },
   footer: { location: 'Варшава, Польща · Працюю віддалено', top: 'На початок' },
+  blog: { latest: 'Останні статті', all: 'Усі статті', seeAll: 'Переглянути всі статті', back: 'До списку статей', home: 'Портфоліо', nav: 'Блог', published: 'Опубліковано', rss: 'RSS-стрічка', copy: 'Копіювати', copied: 'Скопійовано', copyFailed: 'Не вдалося — спробуйте ще раз', empty: 'Опублікованих статей ще немає.', missing: 'Статтю не знайдено', missingText: 'Ця стаття недоступна або ще не опублікована.', error: 'Не вдалося завантажити сторінку', retry: 'Спробувати ще раз' },
 };
 
 const ukMetrics = [

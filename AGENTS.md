@@ -30,10 +30,12 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Portfolio architecture
-- Keep the portfolio as a single content route with in-page anchors because the brief explicitly requests quick-jump navigation.
+- Keep the portfolio on one content route with in-page anchors; blog listing and articles use separate typed routes so articles can be shared directly.
 - Store public profile, experience, metrics, and skill filtering in the browser-safe portfolio module so presentation and concrete rule tests share one source of truth.
 - Define portfolio visual styling in the global design system and use the shared Button for interactive controls to keep colors and states consistent.
 - AI job matching runs in a server function and returns only portfolio-grounded JSON; keeps the gateway key server-side.
 - Serve every image and font the site shows from local `public/` paths (`/images/...`, `/fonts/...`) instead of CDN or temporary asset URLs, because temporary URLs break in the published build.
 - Serve the fixed CV from `public/downloads/` with same-origin download links so browsers save the PDF without a cross-origin redirect.
-- Keep UI copy and Ukrainian/English translations in src/lib/i18n.ts keyed by Lang; the chosen language lives in client state + localStorage, because the page stays a single route.
+- Keep UI copy and Ukrainian/English translations in src/lib/i18n.ts keyed by Lang; restore client language from localStorage after hydration so SSR stays consistent.
+- Load local Markdown posts with an eager raw glob and share the browser-safe frontmatter parser with tests and build-only RSS tooling so publication rules match everywhere.
+- Generate public/rss.xml from published Markdown on Vite startup, content changes, and builds; keep filesystem operations confined to the build plugin so the deployed Worker needs no disk access.
