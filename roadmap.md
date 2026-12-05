@@ -5,3 +5,7 @@
 - [x] Add and verify CV downloads on desktop and mobile.
 - [x] Add local Markdown publishing, blog pages, code copying, and build-generated RSS.
 - [x] Verify publication rules, blog navigation, RSS, and mobile article layout.
+- [ ] Add explicit domain contracts and feature-oriented module boundaries.
+- [ ] Centralize language state and extract portfolio sections with local UI state.
+- [ ] Separate blog summaries from article bodies and encapsulate job matching.
+- [ ] Run regression tests, production checks, and browser verification after refactoring.
